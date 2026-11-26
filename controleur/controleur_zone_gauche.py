@@ -16,7 +16,7 @@ class ControleurZoneGauche:
         self.vue.zone_gauche.demande_debut.connect(self.debut)
         self.vue.zone_gauche.demande_fin.connect(self.fin)
 
-    @Slot()
+    
     def avancer(self) -> None:
         """Avancer d'un rang"""
         self.modele_zone_gauche.acceder_suivant()
