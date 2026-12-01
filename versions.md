@@ -105,3 +105,6 @@ version 2.5.8
 
 - changement d'adresse mail dans la fenêtre d'information
 - changement de l'image de l'inconnu par celle créée par chatGPT
+
+version 2.5.9
+- modernisation des interfaces avec de la couleur, des cadres, etc.

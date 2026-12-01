@@ -17,7 +17,7 @@ sys.path.insert(0, str(dossier_racine))
 
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QGridLayout, QApplication,
-    QLabel, QHBoxLayout, QPushButton, QSpacerItem, QSizePolicy
+    QLabel, QHBoxLayout, QPushButton, QSpacerItem, QSizePolicy, QFrame
 )
 from PySide6.QtCore import Signal, QSize, Qt
 from PySide6.QtGui import QPixmap, QIcon
@@ -43,7 +43,23 @@ class ZoneGauche (QWidget):
         """Constructeur de la frame de gauche et de ses éléments"""
         super().__init__(parent)
         self.configuration_json = configuration_json
-        self.layout_gauche = QVBoxLayout()
+        # Layout extérieur de la zone gauche - contour de la zone gauche
+        layout_exterieur = QVBoxLayout(self)
+        layout_exterieur.setContentsMargins(0, 0, 0, 0)
+        # Cadre de la zone gauche
+        cadre_layout_gauche = QFrame()
+        cadre_layout_gauche.setObjectName("cadre_layout_gauche")
+        # Layout intérieur du cadre
+        self.layout_gauche = QVBoxLayout(cadre_layout_gauche)
+        cadre_layout_gauche.setStyleSheet("""
+            QFrame#cadre_layout_gauche {
+                border: 1px solid #D5D5D5;
+                border-radius: 10px;
+            }
+        """)
+        # Ajouter le cadre au layout extérieur
+        layout_exterieur.addWidget(cadre_layout_gauche)
+        # espace
         self.layout_gauche.addSpacing(2)
         self.liste_personnes = liste_personnes
         self.rang = 0
@@ -54,24 +70,26 @@ class ZoneGauche (QWidget):
         self.partie_milieu()
         self.desactiver_boutons()
         self.partie_basse()
+        
 
     def partie_haute(self) -> None:
         """Partie haute de l'interface."""
         self.layout_grille = QGridLayout()
+        self.layout_grille.setContentsMargins(30, 10, 35, 10)
         # prénom
-        self.label_prenom = QLabel(_("Prénom attendu:"))
+        self.label_prenom = QLabel(_("Prénom:"))
         self.layout_grille.addWidget(self.label_prenom, 0, 0, alignment=Qt.AlignLeft)
         # Qlabel prenom
         self.prenom = QLabel("-")
-        self.prenom.setText(_("Prénom"))
-        self.prenom.setStyleSheet("color: #76aeba; font-weight: bold; font-size: 16px")
+        self.prenom.setText(_("- - Prénom - -"))
+        self.prenom.setStyleSheet("color: #4F8055; font-weight: 600; font-size: 16px")
         self.layout_grille.addWidget(self.prenom, 0, 1)
         # Qlabel nom
-        self.label_nom = QLabel(_("Nom attendu:"))
+        self.label_nom = QLabel(_("Nom:"))
         self.layout_grille.addWidget(self.label_nom, 1, 0, alignment=Qt.AlignLeft)
         self.nom = QLabel("-")
-        self.nom.setText(_("Nom"))
-        self.nom.setStyleSheet("color: #76aeba; font-weight: bold; font-size: 16px")
+        self.nom.setText(_("- - Nom - -"))
+        self.nom.setStyleSheet("color: #4F8055; font-weight: 600; font-size: 16px")
         self.layout_grille.addWidget(self.nom, 1, 1)
         # ajout de layout_grille dans layout_gauche
         self.layout_gauche.addLayout(self.layout_grille)
@@ -84,7 +102,7 @@ class ZoneGauche (QWidget):
         self.label_image = QLabel()
         self.label_image.setFixedSize(128, 128)
         self.label_image.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.label_image.setStyleSheet("border: 1px solid #666; background-color: #f0f0f0;")
+        self.label_image.setStyleSheet("border: 1px solid #666; background-color: #f0f0f0")
         self.label_image.setAlignment(Qt.AlignmentFlag.AlignCenter)
         # Chargement de l'image par défaut
         chemin_defaut = dossier_racine / "ressources" / "fichiers" / "images" / "inconnu.jpg"
@@ -99,35 +117,36 @@ class ZoneGauche (QWidget):
         # boutons de défilement
         # bouton début
         bouton_debut = QPushButton()
-        bouton_debut.setIcon(QIcon(str(dossier_racine / "ressources" / "fichiers" / "icones" / "Gnome-go-first.png")))
-        bouton_debut.setIconSize(QSize(24, 24))
+        bouton_debut.setIcon(QIcon(str(dossier_racine / "ressources" / "fichiers" / "icones" / "premier.png")))
+        self.styliser_bouton(bouton_debut)
         bouton_debut.clicked.connect(self.demande_debut.emit)
         layout_boutons.addWidget(bouton_debut)
         # bouton précédent
         bouton_reculer = QPushButton()
-        bouton_reculer.setIcon(QIcon(str(dossier_racine / "ressources" / "fichiers" / "icones" / "Gnome-go-previous.png")))
-        bouton_reculer.setIconSize(QSize(24, 24))
+        bouton_reculer.setIcon(QIcon(str(dossier_racine / "ressources" / "fichiers" / "icones" / "precedent.png")))
+        self.styliser_bouton(bouton_reculer)
         bouton_reculer.clicked.connect(self.demande_reculer.emit)
         layout_boutons.addWidget(bouton_reculer)
         # bouton suivant
         bouton_avancer = QPushButton()
-        bouton_avancer.setIcon(QIcon(str(dossier_racine / "ressources" / "fichiers" / "icones" / "Gnome-go-next.png")))
-        bouton_avancer.setIconSize(QSize(24, 24))
+        bouton_avancer.setIcon(QIcon(str(dossier_racine / "ressources" / "fichiers" / "icones" / "suivant.png")))
+        self.styliser_bouton(bouton_avancer)
         bouton_avancer.clicked.connect(self.demande_avancer.emit)
         layout_boutons.addWidget(bouton_avancer)
         # bouton fin
         bouton_fin = QPushButton()
-        bouton_fin.setIcon(QIcon(str(dossier_racine / "ressources" / "fichiers" / "icones" / "Gnome-go-last.png")))
-        bouton_fin.setIconSize(QSize(24, 24))
+        bouton_fin.setIcon(QIcon(str(dossier_racine / "ressources" / "fichiers" / "icones" / "dernier.png")))
+        self.styliser_bouton(bouton_fin)
         bouton_fin.clicked.connect(self.demande_fin.emit)
         layout_boutons.addWidget(bouton_fin)
         # permet de traiter les quatre à la fois (activer/desactiver)
         self.boutons = [bouton_debut, bouton_reculer, bouton_avancer, bouton_fin]
-        layout_boutons.setSpacing(6)  # espace horizontal entre flèches
+        # self.activer_boutons()
+        #layout_boutons.setSpacing(2)  # espace horizontal entre flèches
         # Bloc vertical (photo + boutons), avec marges
         bloc_photo = QVBoxLayout()
-        bloc_photo.setContentsMargins(10, 10, 10, 10)  # marges autour du bloc
-        bloc_photo.setSpacing(10)  # espace entre photo et boutons
+        bloc_photo.setContentsMargins(35, 10, 35, 10)  # marges autour du bloc
+        #bloc_photo.setSpacing(10)  # espace entre photo et boutons
         bloc_photo.addWidget(self.label_image, alignment=Qt.AlignCenter)
         bloc_photo.addLayout(layout_boutons)
         # Encapsule le tout dans un widget
@@ -137,6 +156,16 @@ class ZoneGauche (QWidget):
         layout_milieu.addWidget(photo_milieu)
         # Ajoute à layoutGauche (comme avant)
         self.layout_gauche.addLayout(layout_milieu)
+
+    def styliser_bouton( self, bouton: QPushButton) -> None:
+        """apporterun style aux boutons de navigation"""
+        bouton.setIconSize(QSize(24, 24))
+        bouton.setFixedSize(30, 30)
+        bouton.setStyleSheet("""
+            background-color: #E8E8E8;
+            border: 1px solid #D5D5D5;
+            border-radius: 6px;
+        """)
 
     def partie_basse(self)->None:
         """partie bassse de l'interface"""
@@ -149,7 +178,7 @@ class ZoneGauche (QWidget):
         # affichage de la structure 
         self.structure=QLabel() # label de la structure
         self.structure.setText(_(self.configuration_json["Structure"]))
-        self.structure.setStyleSheet("color: #76aeba; font-weight: bold; font-size: 11pt;")
+        self.structure.setStyleSheet("color: #76aeba; font-weight: 600; font-size: 11pt;")
         layout_bas.addWidget(self.structure, alignment=Qt.AlignCenter)
         # affichage des options
         self.specialites = QLabel() # permet de changer le texte du label

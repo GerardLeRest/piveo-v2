@@ -8,12 +8,12 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from pathlib import Path
-import json, sqlite3
+import json
 from vue.fenetre_principale import FenetrePrincipale
 from modele.choix_chemin_ressources import chemin_ressources
 from modele.construction_BDD import ConstructionBDD
 from builtins import _
-from controleur.controleur_zone_gauche import ControleurZoneGauche
+
 
 class ChoixOrganisme(QWidget):
     """Fenêtre de choix de l'organisme"""
@@ -25,7 +25,7 @@ class ChoixOrganisme(QWidget):
     def interface(self) -> None:
         """Création de l'interface graphique"""
         #Fenêtre
-        self.resize(320,430)
+        self.resize(360,460)
         self.setWindowTitle(_("Piveo"))
         self.setStyleSheet("background-color:white;")
         #Layout principal
@@ -41,53 +41,56 @@ class ChoixOrganisme(QWidget):
         self.radio_collectivite=QRadioButton(_("Collectivité"))
         self.radio_ecole=QRadioButton(_("École"))
         self.radio_entreprise=QRadioButton(_("Entreprise"))
-        self.radio_ecole.setChecked(True)
-        for radio in (self.radio_collectivite,self.radio_ecole,self.radio_entreprise):
-            radio.setStyleSheet("font-size:18px;" \
-                                "color:black;")
+        for radio in (self.radio_collectivite, self.radio_ecole, self.radio_entreprise):
+            radio.toggled.connect(self.modifier_style_radio)
             layout.addWidget(radio)
-        #Zone RGPD
-        scroll_rgpd=QScrollArea()
-        scroll_rgpd.setWidgetResizable(True)
-        scroll_rgpd.setFixedHeight(150)
-        scroll_rgpd.setStyleSheet("""
-            QScrollArea {
-                background-color: #f9f9f9;
-                border: 1px solid #999;
-            }
-
-            QScrollArea QWidget {
-                background-color: #f9f9f9;
-            }
-            """)
-        texte_rgpd=_("<b>Protection des données</b><br><br>"
-                    "Ce logiciel traite des données personnelles.<br><br>"
-                    "Son utilisation peut être soumise au Règlement général sur la protection des données (RGPD).<br><br>"
-                    "L’utilisation des données s’inscrit dans le cadre défini par l’organisme.<br><br>")
-        label_rgpd=QLabel(texte_rgpd)
+        self.radio_ecole.setChecked(True)
+        # Zone RGPD
+         # Texte RGPD
+        texte_rgpd = _(
+            "<b>Protection des données</b><br><br>"
+            "Ce logiciel traite des données personnelles.<br><br>"
+            "Son utilisation peut être soumise au Règlement général "
+            "sur la protection des données (RGPD).<br><br>"
+            "L’utilisation des données s’inscrit dans le cadre "
+            "défini par votre établissement scolaire.<br><br>"
+        )
+        label_rgpd = QLabel(texte_rgpd)
         label_rgpd.setWordWrap(True)
-        label_rgpd.setAlignment(Qt.AlignTop|Qt.AlignLeft)
-        label_rgpd.setMargin(20)
         label_rgpd.setStyleSheet("""
-                background-color:#f9f9f9;
-                color:black;font-size:12px;
-            """)
-        scroll_rgpd.setWidget(label_rgpd)
-        layout.addWidget(scroll_rgpd)
+            QLabel {
+            color: #555555;
+                font-size: 12px;
+                border: 1px solid #D5D5D5;
+                border-radius: 8px;
+                padding: 10px;
+                background-color: white;
+            }
+        """)    
+        label_rgpd.setAlignment(Qt.AlignTop | Qt.AlignLeft)
+        label_rgpd.setMargin(10)
+        layout.addWidget(label_rgpd)
+        
         #Bouton OK
         bouton=QPushButton(_("OK"))
-        bouton.setFixedWidth(80)
-        bouton.setStyleSheet("""
-            QPushButton{
-                background-color:#76aeba;
-                color:white;
-                border-radius:12px;
-                padding:5px 1px;
-                font-weight:bold;
+        bouton.setFixedWidth(70)
+        bouton_style = """
+            QPushButton {
+                background-color: #5D8A62;
+                border: 1px solid #6D9270;
+                border-radius: 12px;
+                padding: 6px 14px;
+                color: white;
+                font-weight: bold;
             }
-            QPushButton:hover{
-                background-color:#66a0b0;
-            }""")
+            QPushButton:hover {
+                background-color: #709873;
+            }
+            QPushButton:pressed {
+                background-color: #5F8763;
+            }
+        """
+        bouton.setStyleSheet(bouton_style)
         bouton.clicked.connect(self.lancer_piveo)
         layout.addWidget(bouton,alignment=Qt.AlignCenter)
         #Logo
@@ -99,7 +102,23 @@ class ChoixOrganisme(QWidget):
         label_logo.setAlignment(Qt.AlignCenter)
         layout.addWidget(label_logo)
         #Application du layout
-        self.setLayout(layout) 
+        self.setLayout(layout)
+
+    def modifier_style_radio(self, etat) -> None:
+        """changer le style du texte du bouton radio"""
+        radio = self.sender()
+        if etat:
+            radio.setStyleSheet("""
+                color: #2E7D32;
+                font-weight: 600;
+                font-size: 16px;
+            """)
+        else:
+            radio.setStyleSheet("""
+                color: black;
+                font-weight: normal;
+                font-size: 16px;
+            """)
 
     def lancer_piveo(self) -> None:
         """Lancé après le clic utilisateur"""

@@ -21,7 +21,23 @@ class ZoneDroiteBasse(QWidget):
         super().__init__()
         self.configuration_json = configuration_json
         self.gestionnaire_bdd_personnes = GestionnaireBDD(connecteur_bdd)
-        self.layout_principal = QVBoxLayout()
+        # Layout extérieur de la zone gauche - contour de la zone bas droite
+        layout_exterieur = QVBoxLayout(self)
+        layout_exterieur.setContentsMargins(0, 0, 0, 0)
+        # Cadre de la zone gauche
+        cadre_layout_principal = QFrame()
+        cadre_layout_principal.setObjectName("cadre_layout_principal")
+        # Layout intérieur du cadre
+        self.layout_principal = QVBoxLayout(cadre_layout_principal)
+        cadre_layout_principal.setStyleSheet("""
+            QFrame#cadre_layout_principal {
+                border: 1px solid #D5D5D5;
+                border-radius: 10px;
+            }
+        """)
+        # Ajouter le cadre au layout extérieur
+        layout_exterieur.addWidget(cadre_layout_principal)
+
         self.controleur_combo_box = ControleurZoneDroiteBasse(self.gestionnaire_bdd_personnes)
         self.liste_personnes = []
         self.liste_personnes_filtree = []
@@ -31,9 +47,6 @@ class ZoneDroiteBasse(QWidget):
 
     def initialiser(self) -> None:
         """Initialisation des widgets et des connexions."""
-        # Layout principal de la zone droite basse
-        layout_bas_droit = QVBoxLayout()
-        layout_bas_droit.setContentsMargins(0, 0, 0, 0)
         # Labels
         label_classe = QLabel(_(self.configuration_json["Structure"]))
         label_options = QLabel(_(self.configuration_json["Specialite"]))
@@ -58,9 +71,9 @@ class ZoneDroiteBasse(QWidget):
         grille_choix.setColumnStretch(0, 1)
         grille_choix.setColumnStretch(1, 1)
         # ajouter la grille au layaout_bas_droit
-        layout_bas_droit.addLayout(grille_choix)
-        layout_bas_droit.addStretch()
-        self.setLayout(layout_bas_droit)
+        self.layout_principal.addLayout(grille_choix)
+        self.layout_principal.addStretch()
+        self.setLayout(self.layout_principal)
         # Connexions des signaux
         self.comboBox_Gauche.currentTextChanged.connect(self.choisir_structure_specialites)
         self.comboBox_droite.currentTextChanged.connect(self.choisir_specialite)

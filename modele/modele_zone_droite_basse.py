@@ -32,6 +32,6 @@ def construire_liste_structures(structures: list, configuration_json: dict) -> l
     if configuration_json["Organisme"] == "Ecole":
         phrase = _("- choisir une %(structure)s -") % {"structure": structure}
     else:
-        phrase = _("- choisir un %(structure)s -") % {"structure": structure}
+        phrase = _("- choisir une %(structure)s -") % {"structure": structure}
 
     return [phrase] + structures

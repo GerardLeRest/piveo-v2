@@ -42,8 +42,22 @@ class ZoneDroiteHaute(QWidget):
         super().__init__(fenetre)
         # configuration générale de l'interface (json)
         self.configuration_json = configuration_json
-        # layout principal de la zone droite haute
-        self.layout_droit_haut = QVBoxLayout()
+        # Layout extérieur de la zone gauche - contour de la zone gauche
+        layout_exterieur = QVBoxLayout(self)
+        layout_exterieur.setContentsMargins(0, 0, 0, 0)
+        # Cadre de la zone gauche
+        cadre_layout_droit_haut = QFrame()
+        cadre_layout_droit_haut.setObjectName("cadre_layout_droit_haut")
+        # Layout intérieur du cadre
+        self.layout_droit_haut = QVBoxLayout(cadre_layout_droit_haut)
+        cadre_layout_droit_haut.setStyleSheet("""
+            QFrame#cadre_layout_droit_haut {
+                border: 1px solid #D5D5D5;
+                border-radius: 10px;
+            }
+        """)
+        # Ajouter le cadre au layout extérieur
+        layout_exterieur.addWidget(cadre_layout_droit_haut)
         # création des différentes parties
         self.partie_prenom()
         self.partie_nom()
@@ -71,10 +85,11 @@ class ZoneDroiteHaute(QWidget):
                 padding: 4px 8px;
             }
         """)
-        self.prenom_entree.setPlaceholderText(_("Indiquez votre prénom"))
+        self.prenom_entree.setPlaceholderText(_("Saisissez le prénom"))
         self.layout_grille.addWidget(self.prenom_entree, 0, 1)
         # checkBox "prénom"
         self.verification_prenom = QCheckBox()
+        self.verification_prenom.setToolTip(_("activer/désactiver le prénom"))
         self.layout_grille.addWidget(self.verification_prenom, 0, 2)
         self.verification_prenom.stateChanged.connect(self.etat_widgets_prenom)
         self.prenom_entree.returnPressed.connect(self.action_retour_prenom)
@@ -95,11 +110,12 @@ class ZoneDroiteHaute(QWidget):
             }
         """)
         # champs
-        self.nom_entree.setPlaceholderText(_("Indiquez votre nom"))
+        self.nom_entree.setPlaceholderText(_("Saisissez le nom"))
         self.layout_grille.addWidget(self.nom_entree, 1, 1)
         self.nom_entree.returnPressed.connect(self.demande_valider.emit)
         # checkbox
         self.verification_nom = QCheckBox()
+        self.verification_nom.setToolTip(_("activer/désactiver le nom"))
         self.layout_grille.addWidget(self.verification_nom, 1, 2)
         self.verification_nom.stateChanged.connect(self.etat_widgets_nom)
         # ajout du layout self.layout_grille
@@ -119,50 +135,54 @@ class ZoneDroiteHaute(QWidget):
         # style du bouton valider
         valider_style = """
             QPushButton {
-                background-color: #76aeba;
-                border: 1px solid #558b9e;
+                background-color: #81A684;
+                border: 1px solid #6D9270;
                 border-radius: 12px;
                 padding: 6px 14px;
                 color: white;
-                font-weight: bold;
+                font-weight: 600;
             }
             QPushButton:hover {
-                background-color: #66a0b0;
+                background-color: #709873;
             }
             QPushButton:pressed {
-                background-color: #5c8c9c;
+                background-color: #5F8763;
             }
         """
-        # style du bouton effacer
+
+        # Style du bouton effacer
         effacer_style = """
             QPushButton {
-                background-color: #cfd8dc;
-                border: 1px solid #b0bec5;
+                background-color: #D68C45;
+                border: 1px solid #C17D3D;
                 border-radius: 12px;
                 padding: 6px 14px;
-                color: #1f2f2f;
+                color: #1F2F2F;
+                font-weight: 500;
             }
             QPushButton:hover {
-                background-color: #c0ccd1;
+                background-color: #C8803D;
             }
             QPushButton:pressed {
-                background-color: #b0bec5;
+                background-color: #B57234;
             }
         """
-        # style du bouton suite
+
+        # Style du bouton suite
         suite_style = """
             QPushButton {
-                background-color: #7aaeb1;
-                border: 1px solid #5f9ea0;
+                background-color: #7AAEB1;
+                border: 1px solid #5F9EA0;
                 border-radius: 12px;
                 padding: 6px 14px;
-                color: #1f2f2f;
+                color: #1F2F2F;
+                font-weight: 500;
             }
             QPushButton:hover {
-                background-color: #6b9da0;
+                background-color: #6B9DA0;
             }
             QPushButton:pressed {
-                background-color: #5c8c8f;
+                background-color: #5C8C8F;
             }
         """
         # layout horizontal des boutons
@@ -206,13 +226,6 @@ class ZoneDroiteHaute(QWidget):
         # ajout au layout principal
         self.layout_droit_haut.addLayout(layout_images)
         self.layout_droit_haut.addSpacing(10)
-        # ligne horizontale de séparation
-        ligne = QFrame()
-        ligne.setFrameShape(QFrame.HLine)
-        ligne.setFrameShadow(QFrame.Plain)
-        ligne.setLineWidth(1)
-        ligne.setStyleSheet("color: black;")
-        self.layout_droit_haut.addWidget(ligne)
 
     def activer_boutons_champs(self) -> None:
         """Activer les boutons."""
@@ -279,13 +292,6 @@ class ZoneDroiteHaute(QWidget):
         # ajout au layout principal
         self.layout_droit_haut.addLayout(layout_images)
         self.layout_droit_haut.addSpacing(5)
-        # ligne horizontale de séparation
-        ligne = QFrame()
-        ligne.setFrameShape(QFrame.HLine)
-        ligne.setFrameShadow(QFrame.Plain)
-        ligne.setLineWidth(1)
-        ligne.setStyleSheet("color: black;")
-        self.layout_droit_haut.addWidget(ligne)
 
     def affichage_score(self, nbre_bonnes_reponses: int, rang: int) -> None:
         self.nbre_rep.setText(f"{nbre_bonnes_reponses} / {rang}")

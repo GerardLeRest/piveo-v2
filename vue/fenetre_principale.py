@@ -46,6 +46,7 @@ class FenetrePrincipale(QMainWindow):
         super().__init__(parent)
         self.resize(650, 480)
         self.setMinimumSize(650, 480)
+        self.setWindowTitle("Piveo")
         self.configuration_json = configuration_json
         self.gestionnaire_bdd = GestionnaireBDD(connecteur_bdd)
         self.liste_personnes = self.gestionnaire_bdd.liste_personnes
@@ -92,6 +93,7 @@ class FenetrePrincipale(QMainWindow):
     def construire_interface(self) -> None:
         """Construire l'interface principale."""
         widget_central = QWidget()
+
         layout_horizontal = QHBoxLayout()
         layout_vertical = QVBoxLayout()
         # aération générale
@@ -112,11 +114,11 @@ class FenetrePrincipale(QMainWindow):
         # barre de menus
         menu_bar = self.menuBar()
         # menus
+        menu_fichier = QMenu(_("Fichier"), self)
         menu_mode = QMenu(_("Mode"), self)
         menu_option = QMenu(_("Option"), self)
         menu_langue = QMenu(_("Langue"), self)
         menu_aide = QMenu(_("Aide"), self)
-        menu_fichier = QMenu(_("Fichier"), self)
         # groupe des langues
         groupe_langue = QActionGroup(self)
         groupe_langue.setExclusive(True)
@@ -159,6 +161,7 @@ class FenetrePrincipale(QMainWindow):
             groupe_langue.addAction(action)
             menu_langue.addAction(action)
         # composition des menus
+        menu_fichier.addAction(action_quitter)
         menu_mode.addAction(action_lecture)
         menu_mode.addAction(action_deviner)
         menu_mode.addAction(action_ecrit)
@@ -166,12 +169,13 @@ class FenetrePrincipale(QMainWindow):
         menu_option.addMenu(menu_langue)
         menu_option.addAction(action_aleatoire)
         menu_aide.addAction(action_licence)
-        menu_fichier.addAction(action_quitter)
+       
         # ajout à la barre de menus
+        menu_bar.addMenu(menu_fichier)
         menu_bar.addMenu(menu_mode)
         menu_bar.addMenu(menu_option)
         menu_bar.addMenu(menu_aide)
-        menu_bar.addMenu(menu_fichier)
+       
             
     def recuperation_code_langue(self, langue)->None:
         "Récupérer le code de la langue"
