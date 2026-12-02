@@ -4,11 +4,12 @@ Choix de la structure et de la spécialité.
 
 from pathlib import Path
 
-from PySide6.QtWidgets import ( QWidget, QComboBox, QGridLayout, QLabel, QVBoxLayout, QHBoxLayout,
-                                QPushButton, QSizePolicy, QFrame)
+from PySide6.QtWidgets import ( QWidget, QComboBox, QGridLayout, QLabel, QVBoxLayout,
+    QSizePolicy, QFrame)
 from PySide6.QtCore import Qt, Signal
 from modele.gestionnaire_BDD import GestionnaireBDD
 from controleur.controleur_zone_droite_basse import ControleurZoneDroiteBasse
+from builtins import _
 
 DOSSIER_PROJET = Path(__file__).resolve().parent.parent
 

@@ -4,7 +4,7 @@ Fenêtre d'accueil – choix de l'organisme :
 """
 
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QLabel, QRadioButton, QPushButton, QScrollArea)
+    QWidget, QVBoxLayout, QLabel, QRadioButton, QPushButton)
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from pathlib import Path

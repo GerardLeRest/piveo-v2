@@ -8,16 +8,8 @@ from builtins import _
 
 from PySide6.QtCore import QSize
 from PySide6.QtGui import QIcon, QAction, QActionGroup
-from PySide6.QtWidgets import (
-    QMainWindow,
-    QVBoxLayout,
-    QWidget,
-    QHBoxLayout,
-    QToolBar,
-    QMenu,
-    QMessageBox
-)
-
+from PySide6.QtWidgets import ( QMainWindow, QVBoxLayout, QWidget,
+    QHBoxLayout, QToolBar, QMenu, QMessageBox)
 from vue.zone_gauche import ZoneGauche
 from vue.zone_droite_haute import ZoneDroiteHaute
 from vue.zone_droite_basse import ZoneDroiteBasse

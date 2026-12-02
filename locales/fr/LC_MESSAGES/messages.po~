@@ -1,0 +1,216 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 11:43+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vue/zone_gauche.py:80
+msgid "Prénom:"
+msgstr "Prénom:"
+
+#: vue/zone_gauche.py:84
+msgid "- - Prénom - -"
+msgstr "- - Prénom - -"
+
+#: vue/zone_gauche.py:88
+msgid "Nom:"
+msgstr "Nom:"
+
+#: vue/zone_gauche.py:91
+msgid "- - Nom - -"
+msgstr "- - Nom - -"
+
+#: vue/zone_gauche.py:176
+msgid "rang / effectif "
+msgstr "rang / effectif "
+
+#: vue/choix_organisme.py:29
+msgid "Piveo"
+msgstr "Piveo"
+
+#: vue/choix_organisme.py:36
+msgid "Mode de fonctionnement"
+msgstr "Mode de fonctionnement"
+
+#: vue/choix_organisme.py:41
+msgid "Collectivité"
+msgstr "Collectivité"
+
+#: vue/choix_organisme.py:42
+msgid "École"
+msgstr "École"
+
+#: vue/choix_organisme.py:43
+msgid "Entreprise"
+msgstr "Entreprise"
+
+#: vue/choix_organisme.py:51
+msgid ""
+"<b>Protection des données</b><br><br>Ce logiciel traite des données "
+"personnelles.<br><br>Son utilisation peut être soumise au Règlement général "
+"sur la protection des données (RGPD).<br><br>L’utilisation des données "
+"s’inscrit dans le cadre défini par votre établissement scolaire.<br><br>"
+msgstr ""
+"<b>Protection des données</b><br><br>Ce logiciel traite des données "
+"personnelles.<br><br>Son utilisation peut être soumise au Règlement général "
+"sur la protection des données (RGPD).<br><br>L’utilisation des données "
+"s’inscrit dans le cadre défini par votre établissement scolaire.<br><br>"
+
+#: vue/choix_organisme.py:75
+msgid "OK"
+msgstr "OK"
+
+#: vue/fenetre_principale.py:79
+msgid "Lecture"
+msgstr "Lecture"
+
+#: vue/fenetre_principale.py:80
+msgid "Deviner puis réponse"
+msgstr "Deviner puis réponse"
+
+#: vue/fenetre_principale.py:81 vue/fenetre_principale.py:237
+msgid "Test écrit"
+msgstr "Test écrit"
+
+#: vue/fenetre_principale.py:82
+msgid "Recherche"
+msgstr "Recherche"
+
+#: vue/fenetre_principale.py:83 vue/fenetre_principale.py:239
+msgid "Mode aléatoire"
+msgstr "Mode aléatoire"
+
+#: vue/fenetre_principale.py:117
+msgid "Fichier"
+msgstr "Fichier"
+
+#: vue/fenetre_principale.py:118
+msgid "Mode"
+msgstr "Mode"
+
+#: vue/fenetre_principale.py:119
+msgid "Option"
+msgstr "Option"
+
+#: vue/fenetre_principale.py:120
+msgid "Langue"
+msgstr "Langue"
+
+#: vue/fenetre_principale.py:121
+msgid "Aide"
+msgstr "Aide"
+
+#: vue/fenetre_principale.py:142
+msgid "Licence GPL-V3"
+msgstr "Licence GPL-V3"
+
+#: vue/fenetre_principale.py:143
+msgid "Quitter"
+msgstr "Quitter"
+
+#: vue/fenetre_principale.py:200
+msgid "Attention"
+msgstr "Attention"
+
+#: vue/fenetre_principale.py:201
+msgid "Les changements se feront au prochain démarrage."
+msgstr "Les changements se feront au prochain démarrage."
+
+#: vue/fenetre_principale.py:235
+msgid "Lire les noms et prénoms"
+msgstr "Lire les noms et prénoms"
+
+#: vue/fenetre_principale.py:236
+msgid "Deviner puis afficher la réponse"
+msgstr "Deviner puis afficher la réponse"
+
+#: vue/fenetre_principale.py:238
+msgid "Rechercher une personne"
+msgstr "Rechercher une personne"
+
+#: vue/fenetre_principale.py:247
+msgid ""
+"Ce logiciel est distribué sous licence GNU GPL version 3.\n"
+"\n"
+"Vous pouvez le redistribuer et/ou le modifier selon les termes de cette "
+"licence.\n"
+"\n"
+"Plus d'informations : https://www.gnu.org/licenses/gpl-3.0.html\n"
+"\n"
+"© 2026 Gérard Le Rest - gerard.lerest@orange.fr"
+msgstr ""
+"Ce logiciel est distribué sous licence GNU GPL version 3.\n"
+"\n"
+"Vous pouvez le redistribuer et/ou le modifier selon les termes de cette "
+"licence.\n"
+"\n"
+"Plus d'informations : https://www.gnu.org/licenses/gpl-3.0.html\n"
+"\n"
+"© 2026 Gérard Le Rest - gerard.lerest@orange.fr"
+
+#: vue/fenetre_principale.py:252
+msgid "GPL-v3"
+msgstr "GPL-v3"
+
+#: vue/zone_droite_haute.py:76
+msgid "Prénom"
+msgstr "Prénom"
+
+#: vue/zone_droite_haute.py:88
+msgid "Saisissez le prénom"
+msgstr "Saisissez le prénom"
+
+#: vue/zone_droite_haute.py:92
+msgid "activer/désactiver le prénom"
+msgstr "activer/désactiver le prénom"
+
+#: vue/zone_droite_haute.py:100
+msgid "Nom"
+msgstr "Nom"
+
+#: vue/zone_droite_haute.py:113
+msgid "Saisissez le nom"
+msgstr "Saisissez le nom"
+
+#: vue/zone_droite_haute.py:118
+msgid "activer/désactiver le nom"
+msgstr "activer/désactiver le nom"
+
+#: vue/zone_droite_haute.py:191
+msgid "Valider"
+msgstr "Valider"
+
+#: vue/zone_droite_haute.py:196
+msgid "Effacer"
+msgstr "Effacer"
+
+#: vue/zone_droite_haute.py:201
+msgid "Suite"
+msgstr "Suite"
+
+#: vue/zone_droite_haute.py:222 vue/zone_droite_haute.py:288
+msgid "0/0"
+msgstr "0/0"
+
+#: vue/zone_droite_basse.py:45 vue/zone_droite_basse.py:119
+#: modele/modele_zone_droite_basse.py:19
+msgid "TOUS"
+msgstr "TOUS"
+
+#: modele/modele_zone_droite_basse.py:33 modele/modele_zone_droite_basse.py:35
+#, python-format
+msgid "- choisir une %(structure)s -"
+msgstr "- choisir une %(structure)s -"

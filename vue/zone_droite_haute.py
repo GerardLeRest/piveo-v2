@@ -9,15 +9,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QPixmap
 from PySide6.QtCore import Signal, Qt
-from pathlib import Path
-
-# ⚠️ IMPORTANT
-# fonctionnement global
 from builtins import _
-# tester la classe
-# python3 -m vue.zone_droite_haute (test de la classe)
-# _ = lambda x: x
-
 import os
 import sys
 from modele.choix_chemin_ressources import chemin_ressources
@@ -74,6 +66,7 @@ class ZoneDroiteHaute(QWidget):
         self.layout_grille = QGridLayout()
 
         self.label_prenom = QLabel(_("Prénom"))
+        self.label_prenom.setStyleSheet("color: #202020;")
         self.layout_grille.addWidget(self.label_prenom, 0, 0)
 
         self.prenom_entree = QLineEdit()
@@ -86,6 +79,7 @@ class ZoneDroiteHaute(QWidget):
             }
         """)
         self.prenom_entree.setPlaceholderText(_("Saisissez le prénom"))
+        self.label_prenom.setStyleSheet("color: #202020;")
         self.layout_grille.addWidget(self.prenom_entree, 0, 1)
         # checkBox "prénom"
         self.verification_prenom = QCheckBox()
@@ -98,6 +92,7 @@ class ZoneDroiteHaute(QWidget):
         """Créer la zone du nom."""
         # label nom
         self.label_nom = QLabel(_("Nom"))
+        self.label_nom.setStyleSheet("color: #202020;")
         self.layout_grille.addWidget(self.label_nom, 1, 0)
         # champs nom_entree
         self.nom_entree = QLineEdit()
@@ -138,7 +133,7 @@ class ZoneDroiteHaute(QWidget):
                 background-color: #81A684;
                 border: 1px solid #6D9270;
                 border-radius: 12px;
-                padding: 6px 14px;
+                padding: 5px 12px;
                 color: white;
                 font-weight: 600;
             }
@@ -156,7 +151,7 @@ class ZoneDroiteHaute(QWidget):
                 background-color: #D68C45;
                 border: 1px solid #C17D3D;
                 border-radius: 12px;
-                padding: 6px 14px;
+                padding: 5px 12px;
                 color: #1F2F2F;
                 font-weight: 500;
             }
@@ -174,7 +169,7 @@ class ZoneDroiteHaute(QWidget):
                 background-color: #7AAEB1;
                 border: 1px solid #5F9EA0;
                 border-radius: 12px;
-                padding: 6px 14px;
+                padding: 5px 12px;
                 color: #1F2F2F;
                 font-weight: 500;
             }
