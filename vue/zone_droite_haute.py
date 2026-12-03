@@ -143,6 +143,11 @@ class ZoneDroiteHaute(QWidget):
             QPushButton:pressed {
                 background-color: #5F8763;
             }
+            QPushButton:disabled {
+                background-color: #DCE9DD;
+                border: 1px solid #C5D6C6;
+                color: #707070;
+            }
         """
 
         # Style du bouton effacer
@@ -161,6 +166,11 @@ class ZoneDroiteHaute(QWidget):
             QPushButton:pressed {
                 background-color: #B57234;
             }
+            QPushButton:disabled {
+            background-color: #F5E3D2;
+            border: 1px solid #E5CDB6;
+            color: #707070;
+        }
         """
 
         # Style du bouton suite
@@ -179,6 +189,11 @@ class ZoneDroiteHaute(QWidget):
             QPushButton:pressed {
                 background-color: #5C8C8F;
             }
+            QPushButton:disabled {
+            background-color: #DCEBED;
+            border: 1px solid #C2D8DB;
+            color: #707070;
+        }
         """
         # layout horizontal des boutons
         layout_boutons = QHBoxLayout()
