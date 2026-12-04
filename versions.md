@@ -108,3 +108,6 @@ version 2.5.8
 
 version 2.5.9
 - modernisation des interfaces avec de la couleur, des cadres, etc.
+
+version 2.5.10
+colorisation des trois boutons 'Valider', 'Effacer' et 'Suivant' selon le mode de fonctionnement

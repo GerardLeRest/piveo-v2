@@ -134,7 +134,7 @@ class ZoneDroiteHaute(QWidget):
                 border: 1px solid #6D9270;
                 border-radius: 12px;
                 padding: 5px 12px;
-                color: white;
+                color: #202020;
                 font-weight: 600;
             }
             QPushButton:hover {
@@ -157,7 +157,7 @@ class ZoneDroiteHaute(QWidget):
                 border: 1px solid #C17D3D;
                 border-radius: 12px;
                 padding: 5px 12px;
-                color: #1F2F2F;
+                color: #202020;
                 font-weight: 500;
             }
             QPushButton:hover {
@@ -180,7 +180,7 @@ class ZoneDroiteHaute(QWidget):
                 border: 1px solid #5F9EA0;
                 border-radius: 12px;
                 padding: 5px 12px;
-                color: #1F2F2F;
+                color: #202020;
                 font-weight: 500;
             }
             QPushButton:hover {

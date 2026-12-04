@@ -74,25 +74,19 @@ class ZoneGauche (QWidget):
 
     def partie_haute(self) -> None:
         """Partie haute de l'interface."""
-        self.layout_grille = QGridLayout()
-        self.layout_grille.setContentsMargins(30, 10, 35, 10)
-        # prénom
-        self.label_prenom = QLabel(_("Prénom:"))
-        self.layout_grille.addWidget(self.label_prenom, 0, 0, alignment=Qt.AlignLeft)
+        layout_prenom_nom = QVBoxLayout()
         # Qlabel prenom
-        self.prenom = QLabel("-")
-        self.prenom.setText(_("- - Prénom - -"))
-        self.prenom.setStyleSheet("color: #4F8055; font-weight: 600; font-size: 16px")
-        self.layout_grille.addWidget(self.prenom, 0, 1)
-        # Qlabel nom
-        self.label_nom = QLabel(_("Nom:"))
-        self.layout_grille.addWidget(self.label_nom, 1, 0, alignment=Qt.AlignLeft)
-        self.nom = QLabel("-")
-        self.nom.setText(_("- - Nom - -"))
-        self.nom.setStyleSheet("color: #4F8055; font-weight: 600; font-size: 16px")
-        self.layout_grille.addWidget(self.nom, 1, 1)
+        self.prenom = QLabel("Prénom")
+        self.prenom.setStyleSheet("font-size: 24px; font-weight: 500; color: #356B45;")
+        layout_prenom_nom.addWidget(self.prenom)
+        self.prenom.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        # QLabel nom
+        self.nom = QLabel("Nom")
+        self.nom.setStyleSheet("font-size: 22px; font-weight: 600; color: #356B45;")
+        layout_prenom_nom.addWidget(self.nom)
+        self.nom.setAlignment(Qt.AlignmentFlag.AlignCenter)
         # ajout de layout_grille dans layout_gauche
-        self.layout_gauche.addLayout(self.layout_grille)
+        self.layout_gauche.addLayout(layout_prenom_nom)
 
     def partie_milieu(self)->None:
         """partie milieu de l'interface"""
@@ -141,12 +135,12 @@ class ZoneGauche (QWidget):
         layout_boutons.addWidget(bouton_fin)
         # permet de traiter les quatre à la fois (activer/desactiver)
         self.boutons = [bouton_debut, bouton_reculer, bouton_avancer, bouton_fin]
-        # self.activer_boutons()
-        #layout_boutons.setSpacing(2)  # espace horizontal entre flèches
+        self.activer_boutons()
+        layout_boutons.setSpacing(5)  # espace horizontal entre flèches
         # Bloc vertical (photo + boutons), avec marges
         bloc_photo = QVBoxLayout()
         bloc_photo.setContentsMargins(35, 10, 35, 10)  # marges autour du bloc
-        #bloc_photo.setSpacing(10)  # espace entre photo et boutons
+        bloc_photo.setSpacing(10)  # espace entre photo et boutons
         bloc_photo.addWidget(self.label_image, alignment=Qt.AlignCenter)
         bloc_photo.addLayout(layout_boutons)
         # Encapsule le tout dans un widget
@@ -178,7 +172,7 @@ class ZoneGauche (QWidget):
         # affichage de la structure 
         self.structure=QLabel() # label de la structure
         self.structure.setText(_(self.configuration_json["Structure"]))
-        self.structure.setStyleSheet("color: #76aeba; font-weight: 600; font-size: 11pt;")
+        self.structure.setStyleSheet("color: #245761;; font-weight: 600; font-size: 11pt;")
         layout_bas.addWidget(self.structure, alignment=Qt.AlignCenter)
         # affichage des options
         self.specialites = QLabel() # permet de changer le texte du label
@@ -253,8 +247,20 @@ class ZoneGauche (QWidget):
 
     def maj_nom_prenom(self):
         """mise à jour du nom et du prenom"""
-        self.prenom.setText(self.liste_personnes[self.rang][0])
-        self.nom.setText(self.liste_personnes[self.rang][1])
+        # prenom
+        prenom = self.liste_personnes[self.rang][0]
+        self.prenom.setText(prenom)
+        if prenom == "???":
+            self.prenom.setStyleSheet("font-size: 24px; font-weight: 500;color: #64748B;")
+        else:
+            self.prenom.setStyleSheet("font-size: 24px; font-weight: 500; color: #356B45;")
+        # nom
+        nom = self.liste_personnes[self.rang][1]
+        self.nom.setText(nom.upper()) # upper: majuscules
+        if nom == "???":
+            self.nom.setStyleSheet("font-size: 22px; font-weight: 600; color: #64748B;")
+        else:
+            self.nom.setStyleSheet("font-size: 22px; font-weight: 600; color: #356B45;")
     
     def maj_classe_options(self):
         """mise a jour de la structure et de la spécialité"""
