@@ -16,7 +16,7 @@ dossier_racine = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(dossier_racine))
 
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QGridLayout, QApplication,
+    QWidget, QVBoxLayout, QApplication,
     QLabel, QHBoxLayout, QPushButton, QSpacerItem, QSizePolicy, QFrame
 )
 from PySide6.QtCore import Signal, QSize, Qt
@@ -281,11 +281,9 @@ class ZoneGauche (QWidget):
             self.num_Ordre_Pers.setText(str(self.rang//2+1)+"/"+str(self.nbre_pers))  
 
     def activer_prenom(self, etat: bool) -> None:
-        self.label_prenom.setVisible(etat)
         self.prenom.setVisible(etat)
 
     def activer_nom(self, etat: bool) -> None:
-        self.label_nom.setVisible(etat)
         self.nom.setVisible(etat)
                 
 # ----------------------------------------------------

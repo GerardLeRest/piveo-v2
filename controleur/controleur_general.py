@@ -51,12 +51,13 @@ class ControleurGeneral:
         
     def mode_lecture(self) -> None:
         """Activer le mode lecture."""
-        # activer/désactiver bouton
         self.mode = "lecture"
         liste = self.vue.zone_droite_basse.liste_personnes_filtree.copy()
         # act/désac des boutons
         self.vue.zone_gauche.activer_boutons()
         self.vue.zone_droite_haute.desactiver_boutons_champs()
+        # effacer l'maige "check"
+        self.vue.zone_droite_haute.cacher_image_check()
         if self.aleatoire:
             random.shuffle(liste)
         self.controleur_zone_gauche.charger_liste(liste, self.mode)
@@ -67,6 +68,8 @@ class ControleurGeneral:
         # act/désac des boutons
         self.vue.zone_gauche.activer_boutons()
         self.vue.zone_droite_haute.desactiver_boutons_champs()
+        # effacer l'maige "check"
+        self.vue.zone_droite_haute.cacher_image_check()
         liste = self.vue.zone_droite_basse.liste_personnes_filtree.copy()
         if self.aleatoire:
             random.shuffle(liste)

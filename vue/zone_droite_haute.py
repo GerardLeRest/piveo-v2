@@ -282,27 +282,6 @@ class ZoneDroiteHaute(QWidget):
             self.prenom_entree.clear()
         self.demande_activation_prenom.emit(etat)
 
-    def partie_icones(self) -> None:
-        """Créer la zone d'affichage de l'icône et du score."""
-        # layout horizontal du bas
-        layout_images = QHBoxLayout()
-        # image de validation (check ou cross)
-        self.label_image_gauche = QLabel()
-        self.label_image_gauche.setFixedSize(30, 30)
-        self.label_image_gauche.setAlignment(Qt.AlignCenter)
-        self.label_image_gauche.hide()
-        layout_images.addWidget(self.label_image_gauche)
-        # espace flexible entre image et score
-        layout_images.addStretch()
-        # affichage du nombre de bonnes réponses
-        self.nbre_rep = QLabel(_("0/0"))
-        self.nbre_rep.setStyleSheet("color: #6c7a80; font-size: 30px;")
-        self.nbre_rep_exactes = 0
-        layout_images.addWidget(self.nbre_rep)
-        # ajout au layout principal
-        self.layout_droit_haut.addLayout(layout_images)
-        self.layout_droit_haut.addSpacing(5)
-
     def affichage_score(self, nbre_bonnes_reponses: int, rang: int) -> None:
         self.nbre_rep.setText(f"{nbre_bonnes_reponses} / {rang}")
 
